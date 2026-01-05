@@ -1,4 +1,3 @@
-import { PadButtons } from "./input/PadButtons.js";
 import { Pad } from "./input/Pad.js";
 
 /**
@@ -16,15 +15,8 @@ export class Input {
    */
   pads;
 
-  constructor() {
-    const padButtons = new PadButtons();
-    this.pads = Object.entries(padButtons).reduce((acc, [key, arr]) => {
-      arr.forEach((v, i) => {
-        acc[i] ??= {};
-        acc[i][key] = v;
-      });
-      return acc;
-    }, []).map((buttons) => new Pad(buttons));
+  constructor(numPads, padButtons) {
+    this.pads = Array(numPads).fill().map((_) => new Pad(padButtons));
   }
 
   onFrame() {

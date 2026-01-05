@@ -26,13 +26,8 @@ export class Pad {
    */
   justReleased;
 
-  constructor(buttons) {
-    this.flipped = Object.fromEntries(
-      Object.entries(buttons).map(([k, v]) => [v, k]),
-    );
-    this.buttonValues = Object.values(buttons);
-
-    this.#buttonKeys = Object.keys(buttons);
+  constructor(buttonKeys) {
+    this.#buttonKeys = buttonKeys;
 
     this.justPressed = Object.fromEntries(
       this.#buttonKeys.map((buttonKey) => [buttonKey, false]),
@@ -52,20 +47,13 @@ export class Pad {
     });
   }
 
-  onButtonPress(e) {
-    if (e.repeat) return;
-    if (this.buttonValues.includes(e.key)) {
-      const key = this.flipped[e.key];
-      this.justPressed[key] = true;
-      this.isPressed[key] = true;
-    }
+  onButtonPress(buttonKey) {
+    this.justPressed[buttonKey] = true;
+    this.isPressed[buttonKey] = true;
   }
 
-  onButtonRelease(e) {
-    if (this.buttonValues.includes(e.key)) {
-      const key = this.flipped[e.key];
-      this.isPressed[key] = false;
-      this.justReleased[key] = true;
-    }
+  onButtonRelease(buttonKey) {
+    this.isPressed[buttonKey] = false;
+    this.justReleased[buttonKey] = true;
   }
 }
