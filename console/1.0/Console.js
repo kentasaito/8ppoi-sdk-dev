@@ -6,7 +6,7 @@ import { Core } from "./console/Core.js";
 import { UI } from "./console/UI.js";
 
 export class Console {
-  constructor(element, Cartridge) {
+  constructor(Cartridge) {
     const input = new Input(IO.numPads(), IO.padButtons());
     IO.assignButtonEvents(input.pads);
     const audio = new Audio(IO.createAudioContext());

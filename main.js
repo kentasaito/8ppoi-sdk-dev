@@ -31,7 +31,7 @@ function getCartridgeHTML(venderId, cartridgeId) {
       `<script type="module">\n` +
       `  import { Cartridge } from "/venders/${venderId}/cartridges/${cartridgeId}/Cartridge.js";\n` +
       `  import { Console } from "/console/${cartridge.consoleVersion}/Console.js";\n` +
-      `  new Console(document.getElementById("console"), Cartridge);\n` +
+      `  new Console(Cartridge);\n` +
       `</script>\n`
   ;
 }
