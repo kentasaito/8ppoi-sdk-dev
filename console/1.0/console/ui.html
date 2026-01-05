@@ -1,0 +1,66 @@
+<div
+  id="console"
+  style="position: relative"
+>
+  <svg
+    id="svgVideo"
+    width="640"
+    height="480"
+    style="display: block; background-color: rgb(230, 230, 230); overflow: hidden;"
+    clip-path="inset(0px 0px)"
+  >
+  </svg>
+
+  <svg
+    id="svgReset"
+    width="640"
+    height="480"
+    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%);"
+  >
+    <path fill="hsla(0, 0%, 100%, 50%)" d="M260,180 L380,240 260,300 Z"></path>
+  </svg>
+
+  ゲイン
+  <input
+    id="inputGain"
+    type="range"
+    min="0"
+    max="1"
+    step="0.1"
+    value="0.2"
+  >
+
+  <button
+    id="buttonFullscreen"
+    accesskey="f"
+  >
+    全画面(<u>F</u>)
+  </button>
+
+  <button
+    id="buttonPauseResume"
+    accesskey="p"
+    style="width: 6rem"
+  >
+    一時停止(<u>P</u>)
+  </button>
+
+  <button
+    id="buttonStep"
+    accesskey="s"
+  >
+    ステップ(<u>S</u>)
+  </button>
+
+  FPS
+  <select id="selectFps">
+    <option value="120">120fps</option>
+    <option value="60" selected="true">60fps</option>
+    <option value="30">30fps</option>
+    <option value="15">15fps</option>
+    <option value="8">8fps</option>
+    <option value="4">4fps</option>
+    <option value="2">2fps</option>
+    <option value="1">1fps</option>
+  </select>
+</div>
