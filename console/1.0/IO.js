@@ -10,6 +10,9 @@ export class IO {
         pad.onButtonRelease(e);
       });
     });
+//    document.getElementById("buttonRight").addEventListener("mousedown", (e) => {
+//      pads[0].onButtonPress(e);
+//    });
   }
 
   static createAudioContext() {

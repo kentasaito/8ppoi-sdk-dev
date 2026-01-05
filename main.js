@@ -1,16 +1,50 @@
 import { Hono } from "@hono/hono";
 import { serveStatic } from "@hono/hono/deno";
-import { Prerender } from "./Prerender.js";
+
+function getCartridge(venderId, cartridgeId) {
+  return Object.assign(
+    { venderId, cartridgeId },
+    JSON.parse(
+      Deno.readTextFileSync(
+        `./venders/${venderId}/cartridges/${cartridgeId}/meta.json`,
+      ),
+    ),
+  );
+}
+
+function getCartridgeHTML(venderId, cartridgeId) {
+  const cartridge = getCartridge(venderId, cartridgeId);
+  return `<!doctype html>\n` +
+      `<meta name="viewport" content="width=640,user-scalable=no">\n` +
+      `<style>\n` +
+      `  @font-face {\n` +
+      `    font-family: "WebFont";\n` +
+      `    src: url("/console/${cartridge.consoleVersion}/WebFont");\n` +
+      `  }\n` +
+      `  body {\n` +
+      `    margin: 0\n` +
+      `  }\n` +
+      `</style>\n` +
+      Deno.readTextFileSync(
+        `./console/${cartridge.consoleVersion}/console/ui.html`,
+      ) +
+      `<script type="module">\n` +
+      `  import { Cartridge } from "/venders/${venderId}/cartridges/${cartridgeId}/Cartridge.js";\n` +
+      `  import { Console } from "/console/${cartridge.consoleVersion}/Console.js";\n` +
+      `  new Console(document.getElementById("console"), Cartridge);\n` +
+      `</script>\n`
+  ;
+}
 
 const app = new Hono();
 
-app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
+app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
   const venderId = c.req.param("venderId");
   const cartridgeId = c.req.param("cartridgeId");
-  return c.html(Prerender.getCartridgeHTML(venderId, cartridgeId));
+  return c.html(getCartridgeHTML(venderId, cartridgeId));
 });
 
-app.get("/", (c) => c.redirect("/static/venders/8ppoiOfficial/cartridges/InvaderX.html"));
+app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX/"));
 app.get("/favicon.ico", (c) => c.body(""));
 app.get("/*", serveStatic({ root: "./" }));
 
