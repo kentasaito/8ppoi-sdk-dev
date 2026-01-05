@@ -41,9 +41,12 @@ export class IO {
         };
       });
     });
-//    document.getElementById("buttonRight").addEventListener("mousedown", (e) => {
-//      pads[0].onButtonPress(e);
-//    });
+
+    document.querySelectorAll('#buttons button').forEach((button) => {
+      button.addEventListener("mousedown", () => {
+        pads[0].onButtonPress(button.dataset.id);
+      });
+    });
   }
 
   static createAudioContext() {
