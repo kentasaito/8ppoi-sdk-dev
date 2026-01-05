@@ -31,18 +31,18 @@ export class IO {
       flipped.forEach((pad, i) => {
         if (pad[e.key]) {
           pads[i].onButtonPress(pad[e.key]);
-        };
+        }
       });
     });
     globalThis.addEventListener("keyup", (e) => {
       flipped.forEach((pad, i) => {
         if (pad[e.key]) {
           pads[i].onButtonRelease(pad[e.key]);
-        };
+        }
       });
     });
 
-    document.querySelectorAll('#buttons button').forEach((button) => {
+    document.querySelectorAll("#buttons button").forEach((button) => {
       button.addEventListener("mousedown", () => {
         pads[0].onButtonPress(button.dataset.id);
       });

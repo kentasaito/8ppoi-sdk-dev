@@ -15,25 +15,24 @@ function getCartridge(venderId, cartridgeId) {
 function getCartridgeHTML(venderId, cartridgeId) {
   const cartridge = getCartridge(venderId, cartridgeId);
   return `<!doctype html>\n` +
-      `<meta name="viewport" content="width=640,user-scalable=no">\n` +
-      `<style>\n` +
-      `  @font-face {\n` +
-      `    font-family: "WebFont";\n` +
-      `    src: url("/console/${cartridge.consoleVersion}/WebFont");\n` +
-      `  }\n` +
-      `  body {\n` +
-      `    margin: 0\n` +
-      `  }\n` +
-      `</style>\n` +
-      Deno.readTextFileSync(
-        `./console/${cartridge.consoleVersion}/console/ui.html`,
-      ) +
-      `<script type="module">\n` +
-      `  import { Cartridge } from "/venders/${venderId}/cartridges/${cartridgeId}/Cartridge.js";\n` +
-      `  import { Console } from "/console/${cartridge.consoleVersion}/Console.js";\n` +
-      `  new Console(Cartridge);\n` +
-      `</script>\n`
-  ;
+    `<meta name="viewport" content="width=640,user-scalable=no">\n` +
+    `<style>\n` +
+    `  @font-face {\n` +
+    `    font-family: "WebFont";\n` +
+    `    src: url("/console/${cartridge.consoleVersion}/WebFont");\n` +
+    `  }\n` +
+    `  body {\n` +
+    `    margin: 0\n` +
+    `  }\n` +
+    `</style>\n` +
+    Deno.readTextFileSync(
+      `./console/${cartridge.consoleVersion}/console/ui.html`,
+    ) +
+    `<script type="module">\n` +
+    `  import { Cartridge } from "/venders/${venderId}/cartridges/${cartridgeId}/Cartridge.js";\n` +
+    `  import { Console } from "/console/${cartridge.consoleVersion}/Console.js";\n` +
+    `  new Console(Cartridge);\n` +
+    `</script>\n`;
 }
 
 const app = new Hono();

@@ -1,10 +1,10 @@
 <style>
-#buttons {
-  button {
-    width: 8rem;
-    height: 8rem;
+  #buttons {
+    button {
+      width: 128px;
+      height: 64px;
+    }
   }
-}
 </style>
 <div
   style="position: relative"
@@ -13,7 +13,7 @@
     id="svgVideo"
     width="640"
     height="480"
-    style="display: block; background-color: rgb(230, 230, 230); overflow: hidden;"
+    style="display: block; background-color: rgb(230, 230, 230); overflow: hidden"
     clip-path="inset(0px 0px)"
   >
   </svg>
@@ -22,7 +22,7 @@
     id="svgReset"
     width="640"
     height="480"
-    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%);"
+    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
   >
     <path fill="hsla(0, 0%, 100%, 50%)" d="M260,180 L380,240 260,300 Z"></path>
   </svg>
@@ -71,10 +71,24 @@
     <option value="1">1fps</option>
   </select>
 
-  <div id="buttons">
-    <button data-id="left">←</button>
-    <button data-id="right">→</button>
-    <button data-id="b1">b1</button>
-    <button data-id="b0">b0</button>
+  <div id="buttons" style="display: flex; flex-direction: row; width:640px; justify-content: space-between;" >
+    <div>
+      <div style="text-align: center;">
+        <button data-id="up">↑</button>
+      </div>
+      <div>
+        <button data-id="left">←</button>
+        <button data-id="right">→</button>
+      </div>
+      <div style="text-align: center;">
+        <button data-id="down">↓</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; justify-content: center;">
+      <div>
+        <button data-id="b1">b1</button>
+        <button data-id="b0">b0</button>
+      </div>
+    </div>
   </div>
 </div>
