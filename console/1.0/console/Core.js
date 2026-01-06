@@ -8,6 +8,7 @@ export class Core {
   #numSkippedFrames;
 
   #resumedTime;
+  #timeoutId;
 
   #loop(time) {
     if (this.#isHalted) return;
@@ -28,7 +29,13 @@ export class Core {
     } else {
       this.#numSkippedFrames++;
     }
-    requestAnimationFrame((time) => this.#loop(time));
+    // requestAnimationFrame((time) => this.#loop(time));
+  }
+
+  #loop2() {
+    if (this.#isHalted) return;
+    this.#callback();
+    this.#timeoutId = setTimeout(() => this.#loop2(), 1000 / this.#fps);
   }
 
   isHalted() {
@@ -41,11 +48,13 @@ export class Core {
     this.#numDroppedFrames = 0;
     this.#numSkippedFrames = 0;
     this.#resumedTime = performance.now();
-    requestAnimationFrame((time) => this.#loop(time));
+    this.#timeoutId = setTimeout(() => this.#loop2(), 1000 / this.#fps);
+    // requestAnimationFrame((time) => this.#loop(time));
   }
 
   pause() {
     this.#isHalted = true;
+    clearTimeout(this.#timeoutId);
   }
 
   step() {
