@@ -11,8 +11,32 @@ export class Audio {
   #channels;
   #playbacks;
 
+  /**
+   * @private
+   */
   audioContext;
+
+  /**
+   * @private
+   */
   gainNode;
+
+  /**
+   * @private
+   */
+  setGain(gain) {
+    this.gainNode.gain.value = gain;
+  }
+
+  /**
+   * @private
+   */
+  onFrame() {
+    this.#playbacks.forEach((playback) => {
+      playback.onFrame();
+    });
+    this.#playbacks = this.#playbacks.filter((playback) => !playback.ended);
+  }
 
   constructor(audioContext) {
     this.#channels = [];
@@ -21,10 +45,6 @@ export class Audio {
     this.audioContext = audioContext;
     this.gainNode = this.audioContext.createGain();
     this.gainNode.connect(this.audioContext.destination);
-  }
-
-  setGain(gain) {
-    this.gainNode.gain.value = gain;
   }
 
   /**
@@ -49,12 +69,5 @@ export class Audio {
     const playback = new Playback(this.#channels, score);
     this.#playbacks.push(playback);
     return playback;
-  }
-
-  onFrame() {
-    this.#playbacks.forEach((playback) => {
-      playback.onFrame();
-    });
-    this.#playbacks = this.#playbacks.filter((playback) => !playback.ended);
   }
 }

@@ -38,6 +38,9 @@ export class Video {
     });
   }
 
+  /**
+   * @private
+   */
   fullscreen() {
     this.#svgVideo.requestFullscreen();
   }
