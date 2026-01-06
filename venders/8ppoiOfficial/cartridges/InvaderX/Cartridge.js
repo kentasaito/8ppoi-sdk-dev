@@ -1,3 +1,7 @@
+/** @typedef {import("../../../../console/1.0/io/Input.js").Input} Input */
+/** @typedef {import("../../../../console/1.0/io/Audio.js").Audio} Audio */
+/** @typedef {import("../../../../console/1.0/io/Video.js").Video} Video */
+
 import * as scores from "./audio/scores.js";
 import * as sprites from "./video/sprites.js";
 
@@ -45,6 +49,13 @@ export class Cartridge {
    */
   result;
 
+  /**
+   * @param {{
+   *   input: Input,
+   *   audio: Audio,
+   *   video: Video
+   * }} io
+   */
   constructor({ input, audio, video }) {
     this.audio = audio;
     this.input = input;
