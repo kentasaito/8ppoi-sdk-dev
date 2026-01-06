@@ -40,6 +40,9 @@ export class Pad {
     );
   }
 
+  /**
+   * @private
+   */
   onFrame() {
     this.#buttonKeys.forEach((buttonKey) => {
       this.justPressed[buttonKey] = false;
@@ -47,11 +50,17 @@ export class Pad {
     });
   }
 
+  /**
+   * @private
+   */
   onButtonPress(buttonKey) {
     this.justPressed[buttonKey] = true;
     this.isPressed[buttonKey] = true;
   }
 
+  /**
+   * @private
+   */
   onButtonRelease(buttonKey) {
     this.isPressed[buttonKey] = false;
     this.justReleased[buttonKey] = true;

@@ -19,6 +19,9 @@ export class Input {
     this.pads = Array(numPads).fill().map((_) => new Pad(padButtons));
   }
 
+  /**
+   * @private
+   */
   onFrame() {
     this.pads.forEach((pad) => pad.onFrame());
   }
