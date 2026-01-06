@@ -22,9 +22,15 @@ function getCartridgeHTML(venderId, cartridgeId) {
     `    src: url("/console/${cartridge.consoleVersion}/WebFont");\n` +
     `  }\n` +
     `  body {\n` +
-    `    margin: 0\n` +
+    `    margin: 0;\n` +
     `  }\n` +
     `</style>\n` +
+    `<script>\n` +
+    `  const font = new FontFace("WebFont", "url(/console/${cartridge.consoleVersion}/WebFont)");\n` +
+    `  font.load().then(f => {\n` +
+    `    document.fonts.add(f);\n` +
+    `  });\n` +
+    `</script>\n` +
     Deno.readTextFileSync(
       `./console/${cartridge.consoleVersion}/console/ui.html`,
     ) +
