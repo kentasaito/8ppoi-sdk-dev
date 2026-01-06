@@ -15,7 +15,7 @@ function getCartridge(venderId, cartridgeId) {
 function getCartridgeHTML(venderId, cartridgeId) {
   const cartridge = getCartridge(venderId, cartridgeId);
   return `<!doctype html>\n` +
-    `<meta name="viewport" content="width=640,user-scalable=no">\n` +
+    `<meta name="viewport" content="width=320,user-scalable=no">\n` +
     `<style>\n` +
     `  @font-face {\n` +
     `    font-family: "WebFont";\n` +

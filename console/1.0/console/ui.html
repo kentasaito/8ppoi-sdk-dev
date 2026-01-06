@@ -1,9 +1,12 @@
 <style>
+  * {
+    box-sizing: border-box;
+  }
   #buttons {
     button {
-      width: 150px;
-      height: 100px;
-      font-size: 32px;
+      width: 70px;
+      height: 50px;
+      font-size: 16px;
     }
   }
 </style>
@@ -12,8 +15,8 @@
 >
   <svg
     id="svgVideo"
-    width="640"
-    height="480"
+    width="320"
+    height="240"
     style="display: block; background-color: rgb(230, 230, 230); overflow: hidden"
     clip-path="inset(0px 0px)"
     fontFamily="WebFont"
@@ -22,60 +25,78 @@
 
   <svg
     id="svgReset"
-    width="640"
-    height="480"
+    width="320"
+    height="240"
     style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
+    viewBox="-4 -4 8 8"
   >
-    <path fill="hsla(0, 0%, 100%, 50%)" d="M260,180 L380,240 260,300 Z"></path>
+    <path fill="hsla(0, 0%, 100%, 50%)" d="M-1,-1 L1,0 -1,1 Z"></path>
   </svg>
-
-  ゲイン
-  <input
-    id="inputGain"
-    type="range"
-    min="0"
-    max="1"
-    step="0.1"
-    value="0.2"
+</div>
+<div
+  style="display: flex; flex-direction: column; width: 320px; padding: 8px; gap: 16px"
+>
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between"
   >
+    <div>
+      <span>ゲイン</span>
+      <input
+        id="inputGain"
+        type="range"
+        min="0"
+        max="1"
+        step="0.1"
+        value="0.2"
+      >
+    </div>
 
-  <button
-    id="buttonFullscreen"
-    accesskey="f"
+    <button
+      id="buttonFullscreen"
+      accesskey="f"
+    >
+      全画面(<u>F</u>)
+    </button>
+  </div>
+
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between"
   >
-    全画面(<u>F</u>)
-  </button>
+    <div>
+      <button
+        id="buttonPauseResume"
+        accesskey="p"
+        style="width: 6rem"
+      >
+        一時停止(<u>P</u>)
+      </button>
 
-  <button
-    id="buttonPauseResume"
-    accesskey="p"
-    style="width: 6rem"
-  >
-    一時停止(<u>P</u>)
-  </button>
+      <button
+        id="buttonStep"
+        accesskey="s"
+      >
+        ステップ(<u>S</u>)
+      </button>
+    </div>
 
-  <button
-    id="buttonStep"
-    accesskey="s"
-  >
-    ステップ(<u>S</u>)
-  </button>
-
-  FPS
-  <select id="selectFps">
-    <option value="120">120fps</option>
-    <option value="60" selected="true">60fps</option>
-    <option value="30">30fps</option>
-    <option value="15">15fps</option>
-    <option value="8">8fps</option>
-    <option value="4">4fps</option>
-    <option value="2">2fps</option>
-    <option value="1">1fps</option>
-  </select>
+    <div>
+      <span>FPS</span>
+      <select id="selectFps">
+        <option value="120">120fps</option>
+        <option value="60" selected="true">60fps</option>
+        <option value="30">30fps</option>
+        <option value="15">15fps</option>
+        <option value="8">8fps</option>
+        <option value="4">4fps</option>
+        <option value="2">2fps</option>
+        <option value="1">1fps</option>
+      </select>
+    </div>
+  </div>
 
   <div
     id="buttons"
-    style="display: flex; flex-direction: row; width: 640px; justify-content: space-between"
+    style="display: flex; flex-direction: row; justify-content: space-between"
   >
     <div>
       <div style="text-align: center">
@@ -89,7 +110,13 @@
         <button data-id="down">↓</button>
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; justify-content: center">
+    <div
+      style="display: flex; flex-direction: column; justify-content: center; gap: 16px"
+    >
+      <div>
+        <button data-id="m1">m1</button>
+        <button data-id="m0">m0</button>
+      </div>
       <div>
         <button data-id="b1">b1</button>
         <button data-id="b0">b0</button>
