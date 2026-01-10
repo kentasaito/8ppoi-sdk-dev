@@ -30,7 +30,7 @@ input[type="text"] {
 }
 input[type="range"] {
   width: 56rem;
-  height: 12rem;
+  height: 24px;
 }
 
 select {
