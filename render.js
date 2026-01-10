@@ -6,7 +6,15 @@ export function render(path, _, indent = 0) {
   let html = Deno.readTextFileSync(path).trim();
   let result;
   while (result = html.match(/\$\{([^}]*)\}/)) {
-    html = html.replace(result[0], eval(result[1]));
+    try {
+      html = html.replace(result[0], eval(result[1]));
+    } catch (e) {
+      let message = "Rendering ERROR:\n" +
+      `${e.message}\n` +
+      `file: ${path}\n`;
+      console.log(message);
+      return message;
+    }
   }
   html = html.split("\n").join("\n" + "  ".repeat(indent));
   return html;

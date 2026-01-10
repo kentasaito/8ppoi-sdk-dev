@@ -54,6 +54,12 @@ app.get("/venders/:venderId", (c) => {
   }));
 });
 
+app.get("/", (c) => {
+  return c.html(render("./layouts/default.html", {
+    template: "./templates/index.html",
+  }));
+});
+
 app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX"));
 app.get("/favicon.ico", (c) => c.body(""));
 app.get("/console/*", serveStatic({ root: "./" }));

@@ -1,2 +1,7 @@
-${render("./templates/cartridge/breadcrumb.html", _)}
-${JSON.stringify(_)}
+${render("./templates/vender/breadcrumb.html", _)}
+<figure style="float: left; margin-right: 8rem;">
+  <img style="width: 48rem; height: 48rem; vertical-align:top;" src="/venders/${_.venderId}/${_.vender.avatar}">
+</figure>
+<p>
+${_.vender.description}
+</p>
