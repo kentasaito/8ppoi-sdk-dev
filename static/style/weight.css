@@ -1,0 +1,34 @@
+/**
+ * ウエイト
+ */
+.bold {
+  font-weight: 700;
+}
+
+.semi-bold {
+  font-weight: 600;
+}
+
+.medium {
+  font-weight: 500;
+}
+
+.normal {
+  font-weight: 400;
+}
+
+.normal {
+  font-weight: 400;
+}
+
+.light {
+  font-weight: 300;
+}
+
+.extra-light {
+  font-weight: 200;
+}
+
+.thin {
+  font-weight: 100;
+}

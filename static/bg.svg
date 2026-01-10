@@ -1,0 +1,10 @@
+<svg
+  viewBox="0 0 16 24"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke-width="0.25"
+>
+  <path d="M8,0 V24" stroke="hsl(210, 50%, 90%)" />
+  <path d="M0,12 H16" stroke="hsl(210, 50%, 90%)" />
+  <path d="M0,0 H16 V24 H0 Z" stroke="hsl(210, 50%, 80%)" />
+</svg>

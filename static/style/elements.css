@@ -1,0 +1,48 @@
+/**
+ * エレメント
+ */
+button, input[type="text"], select {
+  line-height: 0;
+  height: 24rem;
+  padding-left: 7rem;
+  padding-right: 7rem;
+  border: 1rem solid hsl(210, 5%, 50%);
+}
+button:hover, input[type="text"]:hover, select:hover {
+  border: 1rem solid hsl(210, 5%, 30%);
+}
+button:focus, input[type="text"]:focus, input[type="range"]:focus, select:focus {
+  outline: 2rem solid hsl(210, 100%, 70%);
+}
+
+button {
+  background-color: hsl(210, 5%, 90%);
+  border-radius: 4rem;
+}
+button:hover {
+  background-color: hsl(210, 5%, 80%);
+}
+
+input[type="text"] {
+  width: 56rem;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 2rem;
+}
+input[type="range"] {
+  width: 56rem;
+  height: 12rem;
+}
+
+select {
+  width: 56rem;
+  background-color: hsl(210, 5%, 90%);
+  border-radius: 1rem;
+  padding-right: 0rem;
+}
+select:hover {
+  background-color: hsl(210, 5%, 80%);
+}
+
+option {
+  background-color: hsl(0, 0%, 100%);
+}

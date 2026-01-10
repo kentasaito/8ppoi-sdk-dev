@@ -1,0 +1,30 @@
+/**
+ * 色
+ */
+* {
+  color: hsl(0, 0%, 20%);
+}
+
+a {
+  color: hsl(210, 100%, 30%);
+}
+
+.danger {
+  color: hsl(330, 100%, 30%);
+}
+
+.warning {
+  color: hsl(30, 100%, 30%);
+}
+
+.success {
+  color: hsl(90, 100%, 30%);
+}
+
+.primary {
+  color: hsl(210, 100%, 30%);
+}
+
+.secondary {
+  color: hsl(0, 0%, 40%);
+}

@@ -16,6 +16,33 @@ function getCartridgeHTML(venderId, cartridgeId) {
   const cartridge = getCartridge(venderId, cartridgeId);
   return `<!doctype html>\n` +
     `<meta name="viewport" content="width=320,user-scalable=no">\n` +
+    `<!--\n` +
+    `<link rel="stylesheet" href="/style.css">\n` +
+    `<style>\n` +
+    `  @font-face {\n` +
+    `    font-family: "style";\n` +
+    `    src: url("../MPLUS1Code-VariableFont_wght.ttf") format("truetype");\n` +
+    `  }\n` +
+    `\n` +
+    `  html {\n` +
+    `    font-size: 4px;\n` +
+    `  }\n` +
+    `\n` +
+    `  * {\n` +
+    `    font-family: "style";\n` +
+    `  }\n` +
+    `  #container {\n` +
+    `    width: 320rem;\n` +
+    `    min-height: 240rem;\n` +
+    `    padding-bottom: 24rem;\n` +
+    `    background-image: url(./bg.svg);\n` +
+    `    background-size: 16rem 24rem;\n` +
+    `    .indent {\n` +
+    `      margin-left: 8rem;\n` +
+    `    }\n` +
+    `  }\n` +
+    `</style>\n` +
+    `-->\n` +
     `<style>\n` +
     `  @font-face {\n` +
     `    font-family: "WebFont";\n` +
@@ -31,6 +58,7 @@ function getCartridgeHTML(venderId, cartridgeId) {
     `    document.fonts.add(f);\n` +
     `  });\n` +
     `</script>\n` +
+    `8ppoi\n` +
     Deno.readTextFileSync(
       `./console/${cartridge.consoleVersion}/console/ui.html`,
     ) +
@@ -51,6 +79,8 @@ app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
 
 app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX/"));
 app.get("/favicon.ico", (c) => c.body(""));
-app.get("/*", serveStatic({ root: "./" }));
+app.get("/console/*", serveStatic({ root: "./" }));
+app.get("/venders/*", serveStatic({ root: "./" }));
+app.get("/*", serveStatic({ root: "./static" }));
 
 Deno.serve(app.fetch);
