@@ -26,7 +26,7 @@ function getCartridge(venderId, cartridgeId) {
 
 const app = new Hono();
 
-app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
+app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
   const venderId = c.req.param("venderId");
   const cartridgeId = c.req.param("cartridgeId");
   const vender = getVender(venderId);
@@ -38,12 +38,23 @@ app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
       cartridgeId,
       vender,
       cartridge,
-      fontSize: 1,
     }
   }));
 });
 
-app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX/"));
+app.get("/venders/:venderId", (c) => {
+  const venderId = c.req.param("venderId");
+  const vender = getVender(venderId);
+  return c.html(render("./layouts/default.html", {
+    template: "./templates/vender.html",
+    _: {
+      venderId,
+      vender,
+    }
+  }));
+});
+
+app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX"));
 app.get("/favicon.ico", (c) => c.body(""));
 app.get("/console/*", serveStatic({ root: "./" }));
 app.get("/venders/*", serveStatic({ root: "./" }));

@@ -1,11 +1,17 @@
+<script>
+  const font = new FontFace("WebFont", "url(/console/1.0/WebFont)");
+  font.load().then(f => {
+    document.fonts.add(f);
+  });
+</script>
 ${render("./templates/cartridge/breadcrumb.html", _)}
 <div
   style="position: relative"
 >
   <svg
     id="svgVideo"
-    width="320"
-    height="240"
+    width="320rem"
+    height="240rem"
     style="display: block; background-color: rgb(230, 230, 230); overflow: hidden"
     clip-path="inset(0px 0px)"
     fontFamily="WebFont"
@@ -14,8 +20,8 @@ ${render("./templates/cartridge/breadcrumb.html", _)}
 
   <svg
     id="svgReset"
-    width="320"
-    height="240"
+    width="320rem"
+    height="240rem"
     style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
     viewBox="-4 -4 8 8"
   >
