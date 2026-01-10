@@ -1,0 +1,174 @@
+<!--
+<link rel="stylesheet" href="/style.css">
+<style>
+  @font-face {
+    font-family: "style";
+    src: url("../MPLUS1Code-VariableFont_wght.ttf") format("truetype");
+  }
+
+  html {
+    font-size: 4px;
+  }
+
+  * {
+    font-family: "style";
+  }
+  #container {
+    width: 320rem;
+    min-height: 240rem;
+    padding-bottom: 24rem;
+    background-image: url(./bg.svg);
+    background-size: 16rem 24rem;
+    .indent {
+      margin-left: 8rem;
+    }
+  }
+</style>
+-->
+<style>
+  @font-face {
+    font-family: "WebFont";
+    src: url("/console/${_.cartridge.consoleVersion}/WebFont");
+  }
+  body {
+    margin: 0;
+  }
+</style>
+<script>
+  const font = new FontFace("WebFont", "url(/console/${_.cartridge.consoleVersion}/WebFont)");
+  font.load().then(f => {
+    document.fonts.add(f);
+  });
+</script>
+8ppoi
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  #buttons {
+    button {
+      width: 70px;
+      height: 50px;
+      font-size: 16px;
+    }
+  }
+</style>
+<div
+  style="position: relative"
+>
+  <svg
+    id="svgVideo"
+    width="320"
+    height="240"
+    style="display: block; background-color: rgb(230, 230, 230); overflow: hidden"
+    clip-path="inset(0px 0px)"
+    fontFamily="WebFont"
+  >
+  </svg>
+
+  <svg
+    id="svgReset"
+    width="320"
+    height="240"
+    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
+    viewBox="-4 -4 8 8"
+  >
+    <path fill="hsla(0, 0%, 100%, 50%)" d="M-1,-1 L1,0 -1,1 Z"></path>
+  </svg>
+</div>
+<div
+  style="display: flex; flex-direction: column; width: 320px; padding: 8px; gap: 16px"
+>
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between"
+  >
+    <div>
+      <span>ゲイン</span>
+      <input
+        id="inputGain"
+        type="range"
+        min="0"
+        max="1"
+        step="0.1"
+        value="0.2"
+      >
+    </div>
+
+    <button
+      id="buttonFullscreen"
+      accesskey="f"
+    >
+      全画面(<u>F</u>)
+    </button>
+  </div>
+
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between"
+  >
+    <div>
+      <button
+        id="buttonPauseResume"
+        accesskey="p"
+        style="width: 6rem"
+      >
+        一時停止(<u>P</u>)
+      </button>
+
+      <button
+        id="buttonStep"
+        accesskey="s"
+      >
+        ステップ(<u>S</u>)
+      </button>
+    </div>
+
+    <div>
+      <span>FPS</span>
+      <select id="selectFps">
+        <option value="120">120fps</option>
+        <option value="60" selected="true">60fps</option>
+        <option value="30">30fps</option>
+        <option value="15">15fps</option>
+        <option value="8">8fps</option>
+        <option value="4">4fps</option>
+        <option value="2">2fps</option>
+        <option value="1">1fps</option>
+      </select>
+    </div>
+  </div>
+
+  <div
+    id="buttons"
+    style="display: flex; flex-direction: row; justify-content: space-between"
+  >
+    <div>
+      <div style="text-align: center">
+        <button data-id="up">↑</button>
+      </div>
+      <div>
+        <button data-id="left">←</button>
+        <button data-id="right">→</button>
+      </div>
+      <div style="text-align: center">
+        <button data-id="down">↓</button>
+      </div>
+    </div>
+    <div
+      style="display: flex; flex-direction: column; justify-content: center; gap: 16px"
+    >
+      <div>
+        <button data-id="m1">m1</button>
+        <button data-id="m0">m0</button>
+      </div>
+      <div>
+        <button data-id="b1">b1</button>
+        <button data-id="b0">b0</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Cartridge.js";
+  import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
+  new Console(Cartridge);
+</script>
