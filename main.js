@@ -25,6 +25,7 @@ app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
       venderId,
       cartridgeId,
       cartridge,
+      fontSize: 1,
     }
   }));
 });
