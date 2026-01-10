@@ -9,6 +9,7 @@ export class UI {
   #core;
 
   #svgReset;
+  #imgArtwork;
   #inputGain;
   #buttonFullscreen;
   #buttonPauseResume;
@@ -23,6 +24,7 @@ export class UI {
    */
   _reset() {
     this.#svgReset.remove();
+    this.#imgArtwork.remove();
     this.#onReset();
     this._resume();
   }
@@ -134,6 +136,7 @@ export class UI {
     this.#core = core;
 
     this.#svgReset = document.getElementById("svgReset");
+    this.#imgArtwork = document.getElementById("imgArtwork");
     this.#inputGain = document.getElementById("inputGain");
     this.#buttonFullscreen = document.getElementById("buttonFullscreen");
     this.#buttonPauseResume = document.getElementById("buttonPauseResume");

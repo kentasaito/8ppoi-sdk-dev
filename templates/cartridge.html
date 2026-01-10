@@ -18,6 +18,11 @@ ${render("./templates/cartridge/breadcrumb.html", _)}
   >
   </svg>
 
+  <img
+    id="imgArtwork"
+    style="width: 320rem; height: 240rem; display: block; position: absolute; top: 0px;" src="/venders/${_.venderId}/cartridges/${_.cartridgeId}/${_.cartridge.artwork}"
+  >
+
   <svg
     id="svgReset"
     width="320rem"
@@ -42,3 +47,6 @@ import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Ca
 
 const console = new Console(Cartridge);
 </script>
+<p>
+${_.cartridge.description.replaceAll("\n", "<br>\n")}
+</p>
