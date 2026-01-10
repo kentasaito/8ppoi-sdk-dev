@@ -1,5 +1,27 @@
 ${render("./templates/cartridge/breadcrumb.html", _)}
-<div style="background-color: hsl(0, 0%, 90%); width: 320rem; height: 240rem;"></div>
+<div
+  style="position: relative"
+>
+  <svg
+    id="svgVideo"
+    width="320"
+    height="240"
+    style="display: block; background-color: rgb(230, 230, 230); overflow: hidden"
+    clip-path="inset(0px 0px)"
+    fontFamily="WebFont"
+  >
+  </svg>
+
+  <svg
+    id="svgReset"
+    width="320"
+    height="240"
+    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
+    viewBox="-4 -4 8 8"
+  >
+    <path fill="hsla(0, 0%, 100%, 50%)" d="M-1,-1 L1,0 -1,1 Z"></path>
+  </svg>
+</div>
 <div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem;">
   ${render("./templates/cartridge/pad.html", null, 1)}
   <div style="justify-content: space-between; display: flex; flex-direction: row; gap: 0rem;">
@@ -8,3 +30,9 @@ ${render("./templates/cartridge/breadcrumb.html", _)}
   </div>
   ${render("./templates/cartridge/core.html", null, 1)}
 </div>
+<script type="module">
+import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
+import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Cartridge.js";
+
+const console = new Console(Cartridge);
+</script>

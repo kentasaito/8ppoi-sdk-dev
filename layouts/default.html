@@ -1,3 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <meta name="viewport" content="width=320,user-scalable=no">
-${render(_.template, _._)}
+<link rel="stylesheet" href="/style.css">
+<style>
+  @font-face {
+    font-family: "style";
+    src: url("/MPLUS1Code-VariableFont_wght.ttf") format("truetype");
+  }
+
+  html {
+    font-size: 1px;
+  }
+  @media (hover: hover) {
+    html {
+      font-size: 1px;
+    }
+  }
+
+  * {
+    font-family: "style";
+  }
+
+  #container {
+    margin-left: auto;
+    margin-right: auto;
+    width: 320rem;
+    min-height: 240rem;
+    padding-bottom: 24rem;
+    background-image: url(./bg.svg);
+    background-size: 16rem 24rem;
+    .indent {
+      margin-left: 8rem;
+    }
+  }
+</style>
+<div id="container">
+  <div>
+    <a class="danger" href="/">8ppoi</a>
+    <span class="secondary h4">WebブラウザゲームSDK</span>
+  </div>
+
+  ${render(_.template, _._, 1)}
+</div>
