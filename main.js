@@ -2,6 +2,17 @@ import { Hono } from "@hono/hono";
 import { serveStatic } from "@hono/hono/deno";
 import { render } from "./render.js";
 
+function getVender(venderId) {
+  return Object.assign(
+    { venderId },
+    JSON.parse(
+      Deno.readTextFileSync(
+        `./venders/${venderId}/meta.json`,
+      ),
+    ),
+  );
+}
+
 function getCartridge(venderId, cartridgeId) {
   return Object.assign(
     { venderId, cartridgeId },
@@ -18,12 +29,14 @@ const app = new Hono();
 app.get("/venders/:venderId/cartridges/:cartridgeId/", (c) => {
   const venderId = c.req.param("venderId");
   const cartridgeId = c.req.param("cartridgeId");
+  const vender = getVender(venderId);
   const cartridge = getCartridge(venderId, cartridgeId);
   return c.html(render("./layouts/default.html", {
     template: "./templates/cartridge.html",
     _: {
       venderId,
       cartridgeId,
+      vender,
       cartridge,
       fontSize: 1,
     }
