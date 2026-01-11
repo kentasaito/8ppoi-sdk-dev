@@ -67,17 +67,18 @@ export class Video {
    * @param {number} x x座標
    * @param {number} y y座標
    * @param {string} text テキスト - 表示する文字列です。
+   * @param {number} colorId 色ID - デフォルト値は7（暗い白）です。
    * @returns {Text}
    */
-  addText(x, y, text) {
-    return new Text(this.#svgVideo, x, y, text);
+  addText(x, y, text, colorId = 7) {
+    return new Text(this.#svgVideo, x, y, text, colorId);
   }
 
   /**
    * スプライトの追加
    * @param {number} x x座標
    * @param {number} y y座標
-   * @param {number[][]} pattern パターン - ピクセルパターンを整数の2次元配列で指定します。
+   * @param {number[][]} pattern パターン - 色IDの2次元配列で指定します。
    * @returns {Sprite}
    */
   addSprite(x, y, pattern) {

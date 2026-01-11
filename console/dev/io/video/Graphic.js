@@ -27,7 +27,17 @@ export class Graphic {
    * 4: 水色
    * 5: 青
    * 6: 紫
-   * 7: 白
+   * 7: 暗い白
+   * 8: 明るい黒
+   * 9: 明るい赤
+   * 10: 明るい黄色
+   * 11: 明るい緑
+   * 12: 明るい水色
+   * 13: 明るい青
+   * 14: 明るい紫
+   * 15: 白
+   * 16: 黒
+   * 17: 灰色
    * @type {string[]}
    */
   colors;
@@ -61,14 +71,24 @@ export class Graphic {
   constructor(parent, x, y) {
     const saturation = "50%";
     this.colors = [
-      `hsla(0, 0%, 0%, 0%)`,
-      `hsla(0, ${saturation}, 50%, 100%)`,
-      `hsla(60, ${saturation}, 50%, 100%)`,
-      `hsla(120, ${saturation}, 50%, 100%)`,
-      `hsla(180, ${saturation}, 50%, 100%)`,
-      `hsla(240, ${saturation}, 50%, 100%)`,
-      `hsla(300, ${saturation}, 50%, 100%)`,
-      `hsla(0, 0%, 50%, 100%)`,
+      null,
+      `hsl(0, ${saturation}, 50%)`,
+      `hsl(60, ${saturation}, 50%)`,
+      `hsl(120, ${saturation}, 50%)`,
+      `hsl(180, ${saturation}, 50%)`,
+      `hsl(240, ${saturation}, 50%)`,
+      `hsl(300, ${saturation}, 50%)`,
+      `hsl(0, 0%, 75%)`,
+      `hsl(0, 0%, 25%)`,
+      `hsl(0, ${saturation}, 75%)`,
+      `hsl(60, ${saturation}, 75%)`,
+      `hsl(120, ${saturation}, 75%)`,
+      `hsl(180, ${saturation}, 75%)`,
+      `hsl(240, ${saturation}, 75%)`,
+      `hsl(300, ${saturation}, 75%)`,
+      `hsl(0, 0%, 100%)`,
+      `hsl(0, 0%, 0%)`,
+      `hsl(0, 0%, 50%)`,
     ];
     this.g = document.createElementNS(
       this.ns,

@@ -22,14 +22,14 @@ export class Text extends Graphic {
     this.element.innerHTML = this._text;
   }
 
-  constructor(parent, x, y, text) {
+  constructor(parent, x, y, text, colorId) {
     super(parent, x, y);
 
     this.element = document.createElementNS(this.ns, "text");
     this.element.setAttribute("dominant-baseline", "text-before-edge");
     this.element.style.fontFamily = "WebFont";
     this.element.style.fontSize = "8px";
-    this.element.setAttribute("fill", this.colors[7]);
+    this.element.setAttribute("fill", this.colors[colorId]);
     this.g.append(this.element);
 
     this.text = text;
