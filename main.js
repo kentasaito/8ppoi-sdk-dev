@@ -13,6 +13,15 @@ function getVender(venderId) {
   );
 }
 
+function getVenders() {
+  return [...Deno.readDirSync(`./venders`)]
+    .filter((
+      entry,
+    ) => entry.isDirectory).map((entry) =>
+      getVender(entry.name)
+    );
+}
+
 function getCartridge(venderId, cartridgeId) {
   return Object.assign(
     { venderId, cartridgeId },
@@ -35,19 +44,9 @@ function getCartridges(venderId) {
 
 const app = new Hono();
 
-app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
-  const venderId = c.req.param("venderId");
-  const cartridgeId = c.req.param("cartridgeId");
-  const vender = getVender(venderId);
-  const cartridge = getCartridge(venderId, cartridgeId);
+app.get("/", (c) => {
   return c.html(render("./ssr/layouts/default.html", {
-    template: "./ssr/templates/cartridge.html",
-    _: {
-      venderId,
-      cartridgeId,
-      vender,
-      cartridge,
-    }
+    template: "./ssr/templates/index.html",
   }));
 });
 
@@ -65,9 +64,19 @@ app.get("/venders/:venderId", (c) => {
   }));
 });
 
-app.get("/", (c) => {
+app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
+  const venderId = c.req.param("venderId");
+  const cartridgeId = c.req.param("cartridgeId");
+  const vender = getVender(venderId);
+  const cartridge = getCartridge(venderId, cartridgeId);
   return c.html(render("./ssr/layouts/default.html", {
-    template: "./ssr/templates/index.html",
+    template: "./ssr/templates/cartridge.html",
+    _: {
+      venderId,
+      cartridgeId,
+      vender,
+      cartridge,
+    }
   }));
 });
 
