@@ -48,31 +48,28 @@ export class Video {
    * @type {string[]}
    */
   static colors = [
-    null,
-    `hsl(0, 50%, 50%)`,
-    `hsl(120, 50%, 50%)`,
-    `hsl(60, 50%, 50%)`,
-    `hsl(240, 50%, 50%)`,
-    `hsl(300, 50%, 50%)`,
-    `hsl(180, 50%, 50%)`,
-    `hsl(0, 0%, 75%)`,
-    `hsl(0, 0%, 25%)`,
-    `hsl(0, 50%, 75%)`,
-    `hsl(120, 50%, 75%)`,
-    `hsl(60, 50%, 75%)`,
-    `hsl(240, 50%, 75%)`,
-    `hsl(300, 50%, 75%)`,
-    `hsl(180, 50%, 75%)`,
-    `hsl(0, 0%, 100%)`,
-    `hsl(0, 0%, 0%)`,
-    `hsl(0, 0%, 50%)`,
+    { h:0, s:0, l:0 },
+    { h:0, s:1, l:50 },
+    { h:120, s:1, l:50 },
+    { h:60, s:1, l:50 },
+    { h:240, s:1, l:50 },
+    { h:300, s:1, l:50 },
+    { h:180, s:1, l:50 },
+    { h:0, s:0, l:75 },
+    { h:0, s:0, l:25 },
+    { h:0, s:1, l:75 },
+    { h:120, s:1, l:75 },
+    { h:60, s:1, l:75 },
+    { h:240, s:1, l:75 },
+    { h:300, s:1, l:75 },
+    { h:180, s:1, l:75 },
+    { h:0, s:0, l:100 },
+    { h:0, s:0, l:0 },
+    { h:0, s:0, l:50 },
   ];
 
   constructor(svgVideo, rectBackdrop) {
-    this.constructor.colors.forEach((color, colorId) => {
-      console.log({ colorId, color });
-      document.documentElement.style.setProperty(`--color-${colorId}`, color);
-    });
+    this.setSaturation(50);
     this.#svgVideo = svgVideo;
     this.#svgVideo.style.overflow = "hidden";
 
@@ -94,6 +91,16 @@ export class Video {
    */
   fullscreen() {
     this.#svgVideo.requestFullscreen();
+  }
+
+  /**
+   * 彩度の指定
+   * @param {number} saturation 彩度 - 0から100で指定します。
+   */
+  setSaturation(saturation) {
+    this.constructor.colors.forEach((color, colorId) => {
+      document.documentElement.style.setProperty(`--color-${colorId}`, `hsl(${color.h}, ${color.s * saturation}%, ${color.l}%)`);
+    });
   }
 
   /**
