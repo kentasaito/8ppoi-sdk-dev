@@ -1,0 +1,15 @@
+<a href="/venders/${_.venderId}">
+  <span class="primary bold">
+    ${_.name}
+  </span>
+</a>
+<br>
+<a href="/venders/${_.venderId}">
+  <img
+    style="width: 96rem; height: 96rem; vertical-align:top;float: left; margin-right: 8rem;"
+    src="/venders/${_.venderId}/${_.avatar}"
+  >
+</a>
+<div>
+${_.description.replaceAll("\n", "<br>\n")}
+</div>

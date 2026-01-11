@@ -50,6 +50,16 @@ app.get("/", (c) => {
   }));
 });
 
+app.get("/venders", (c) => {
+  const venders = getVenders();
+  return c.html(render("./ssr/layouts/default.html", {
+    template: "./ssr/templates/venders.html",
+    _: {
+      venders,
+    }
+  }));
+});
+
 app.get("/venders/:venderId", (c) => {
   const venderId = c.req.param("venderId");
   const vender = getVender(venderId);

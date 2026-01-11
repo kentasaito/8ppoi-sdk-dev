@@ -3,5 +3,6 @@ ${render("./ssr/templates/vender/breadcrumb.html", _)}
 <p>
 ${_.vender.description.replaceAll("\n", "<br>\n")}
 </p>
+<div style="clear:both;"></div>
 <span class="success">カートリッジ</span><br>
 ${renderMap("./ssr/templates/vender/cartridge.html", _.cartridges, 0, "<hr>\n")}
