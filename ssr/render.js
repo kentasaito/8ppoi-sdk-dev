@@ -10,8 +10,8 @@ export function render(path, _, indent = 0) {
       html = html.replace(result[0], eval(result[1]));
     } catch (e) {
       let message = "Rendering ERROR:\n" +
-      `${e.message}\n` +
-      `file: ${path}\n`;
+        `${e.message}\n` +
+        `file: ${path}\n`;
       console.log(message);
       return message;
     }

@@ -16,11 +16,9 @@ function getVender(venderId) {
 function getVenders() {
   return Object.fromEntries(
     [...Deno.readDirSync(`./venders`)]
-    .filter((
-      entry,
-    ) => entry.isDirectory).map((entry) =>
-      getVender(entry.name)
-    ).map(v => [v.venderId, v])
+      .filter((
+        entry,
+      ) => entry.isDirectory).map((entry) => getVender(entry.name)).map((v) => [v.venderId, v]),
   );
 }
 
@@ -39,23 +37,23 @@ function getVenderCartridges(venderId) {
   return [...Deno.readDirSync(`./venders/${venderId}/cartridges`)]
     .filter((
       entry,
-    ) => entry.isDirectory).map((entry) =>
-      getCartridge(venderId, entry.name)
-    );
+    ) => entry.isDirectory).map((entry) => getCartridge(venderId, entry.name));
 }
 
 function getCartridges() {
   const venders = getVenders();
   return Object.fromEntries(
     [...Deno.readDirSync(`./venders`)]
-    .filter((
-      entry,
-    ) => entry.isDirectory).map((entry) =>
-      getVenderCartridges(entry.name).map((cartridge) => Object.assign({
-        venderName:venders[cartridge.venderId].name,
-        avatar:venders[cartridge.venderId].avatar,
-      }, cartridge))
-    ).flat().map(c => [`${c.venderId}/${c.cartridgeId}`, c])
+      .filter((
+        entry,
+      ) => entry.isDirectory).map((entry) =>
+        getVenderCartridges(entry.name).map((cartridge) =>
+          Object.assign({
+            venderName: venders[cartridge.venderId].name,
+            avatar: venders[cartridge.venderId].avatar,
+          }, cartridge)
+        )
+      ).flat().map((c) => [`${c.venderId}/${c.cartridgeId}`, c]),
   );
 }
 
@@ -73,7 +71,7 @@ app.get("/venders", (c) => {
     template: "./ssr/templates/venders.html",
     _: {
       venders,
-    }
+    },
   }));
 });
 
@@ -83,7 +81,7 @@ app.get("/cartridges", (c) => {
     template: "./ssr/templates/cartridges.html",
     _: {
       cartridges,
-    }
+    },
   }));
 });
 
@@ -97,7 +95,7 @@ app.get("/venders/:venderId", (c) => {
       venderId,
       vender,
       cartridges,
-    }
+    },
   }));
 });
 
@@ -113,7 +111,7 @@ app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
       cartridgeId,
       vender,
       cartridge,
-    }
+    },
   }));
 });
 
