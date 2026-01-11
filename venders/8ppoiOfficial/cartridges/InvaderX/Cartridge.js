@@ -139,6 +139,14 @@ export class Cartridge {
       return;
     }
 
+    // 左右ボタンが押されて画面からはみ出さなければファイターの移動
+    if (this.input.pads[0].justPressed.left && this.fighter.x > 0) {
+      this.fighter.x -= 4;
+    }
+    if (this.input.pads[0].justPressed.right && this.fighter.x < 16) {
+      this.fighter.x += 4;
+    }
+
     // インベーダーの移動
     if (Math.random() < (this.score + this.difficulty) / 100) {
       this.invader.y++;
@@ -169,14 +177,6 @@ export class Cartridge {
     // ミス判定
     if (this.invader.y === this.fighter.y) {
       this.gameOver();
-    }
-
-    // 左右ボタンが押されて画面からはみ出さなければファイターの移動
-    if (this.input.pads[0].justPressed.left && this.fighter.x > 0) {
-      this.fighter.x -= 4;
-    }
-    if (this.input.pads[0].justPressed.right && this.fighter.x < 16) {
-      this.fighter.x += 4;
     }
   }
 }
