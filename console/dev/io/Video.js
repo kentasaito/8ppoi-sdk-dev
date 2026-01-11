@@ -69,6 +69,10 @@ export class Video {
   ];
 
   constructor(svgVideo, rectBackdrop) {
+    this.constructor.colors.forEach((color, colorId) => {
+      console.log({ colorId, color });
+      document.documentElement.style.setProperty(`--color-${colorId}`, color);
+    });
     this.#svgVideo = svgVideo;
     this.#svgVideo.style.overflow = "hidden";
 
@@ -97,7 +101,7 @@ export class Video {
    * @param {number} colorId 色ID
    */
   setBackdropColorId(colorId) {
-    this.#rectBackdrop.setAttribute("fill", this.constructor.colors[colorId]);
+    this.#rectBackdrop.setAttribute("fill", `var(--color-${colorId})`);
   }
 
   /**

@@ -1,4 +1,3 @@
-import { Video } from "../Video.js";
 import { Graphic } from "./Graphic.js";
 
 /**
@@ -30,7 +29,7 @@ export class Text extends Graphic {
     this.element.setAttribute("dominant-baseline", "text-before-edge");
     this.element.style.fontFamily = "WebFont";
     this.element.style.fontSize = "8px";
-    this.element.setAttribute("fill", Video.colors[colorId]);
+    this.element.setAttribute("fill", `var(--color-${colorId})`);
     this.g.append(this.element);
 
     this.text = text;
