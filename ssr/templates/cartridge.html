@@ -1,6 +1,6 @@
 <script>
   const font = new FontFace("WebFont", "url(/console/${_.cartridge.consoleVersion}/WebFont)");
-  font.load().then(f => {
+  font.load().then((f) => {
     document.fonts.add(f);
   });
 </script>
@@ -20,12 +20,13 @@ ${render("./ssr/templates/cartridge/breadcrumb.html", _)}
       id="rectBackdrop"
       width="320rem"
       height="240rem"
-    / >
+    />
   </svg>
 
   <img
     id="imgArtwork"
-    style="width: 320rem; height: 240rem; display: block; position: absolute; top: 0px;" src="/venders/${_.venderId}/cartridges/${_.cartridgeId}/${_.cartridge.artwork}"
+    style="width: 320rem; height: 240rem; display: block; position: absolute; top: 0px"
+    src="/venders/${_.venderId}/cartridges/${_.cartridgeId}/${_.cartridge.artwork}"
   >
 
   <svg
@@ -38,18 +39,15 @@ ${render("./ssr/templates/cartridge/breadcrumb.html", _)}
     <path fill="hsla(0, 0%, 100%, 50%)" d="M-1,-1 L1,0 -1,1 Z"></path>
   </svg>
 </div>
-<div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem;">
-  ${render("./ssr/templates/cartridge/pad.html", null, 1)}
-  ${render("./ssr/templates/cartridge/audio.html", null, 1)}
-  ${render("./ssr/templates/cartridge/video.html", null, 1)}
-  ${render("./ssr/templates/cartridge/core.html", null, 1)}
+<div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem">
+  ${render("./ssr/templates/cartridge/pad.html", null, 1)} ${render("./ssr/templates/cartridge/audio.html", null, 1)} ${render("./ssr/templates/cartridge/video.html", null, 1)} ${render("./ssr/templates/cartridge/core.html", null, 1)}
 </div>
 <script type="module">
-import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
-import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Cartridge.js";
+  import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
+  import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Cartridge.js";
 
-const console = new Console(Cartridge);
+  const console = new Console(Cartridge);
 </script>
 <p>
-${_.cartridge.description.replaceAll("\n", "<br>\n")}
+  ${_.cartridge.description.replaceAll("\n", "<br>\n")}
 </p>
