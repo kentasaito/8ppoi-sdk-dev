@@ -9,6 +9,7 @@ import { Sprite } from "./video/Sprite.js";
  */
 export class Video {
   #svgVideo;
+  #rectBackdrop;
   #aspectRatio;
 
   #onResize() {
@@ -23,10 +24,56 @@ export class Video {
     );
   }
 
-  constructor(svgVideo) {
+  /**
+   * 色
+   *
+   * 0: 透明
+   * 1: 赤
+   * 2: 黄色
+   * 3: 緑
+   * 4: 水色
+   * 5: 青
+   * 6: 紫
+   * 7: 暗い白
+   * 8: 明るい黒
+   * 9: 明るい赤
+   * 10: 明るい黄色
+   * 11: 明るい緑
+   * 12: 明るい水色
+   * 13: 明るい青
+   * 14: 明るい紫
+   * 15: 白
+   * 16: 黒
+   * 17: 灰色
+   * @type {string[]}
+   */
+  static colors = [
+    null,
+    `hsl(0, 50%, 50%)`,
+    `hsl(120, 50%, 50%)`,
+    `hsl(60, 50%, 50%)`,
+    `hsl(240, 50%, 50%)`,
+    `hsl(300, 50%, 50%)`,
+    `hsl(180, 50%, 50%)`,
+    `hsl(0, 0%, 75%)`,
+    `hsl(0, 0%, 25%)`,
+    `hsl(0, 50%, 75%)`,
+    `hsl(120, 50%, 75%)`,
+    `hsl(60, 50%, 75%)`,
+    `hsl(240, 50%, 75%)`,
+    `hsl(300, 50%, 75%)`,
+    `hsl(180, 50%, 75%)`,
+    `hsl(0, 0%, 100%)`,
+    `hsl(0, 0%, 0%)`,
+    `hsl(0, 0%, 50%)`,
+  ];
+
+  constructor(svgVideo, rectBackdrop) {
     this.#svgVideo = svgVideo;
-    this.#svgVideo.style.backgroundColor = "hsl(0, 0%, 0%)";
     this.#svgVideo.style.overflow = "hidden";
+
+    this.#rectBackdrop = rectBackdrop;
+    this.setBackdropColorId(16);
 
     const rect = this.#svgVideo.getBoundingClientRect();
     this.#aspectRatio = rect.width / rect.height;
@@ -43,6 +90,14 @@ export class Video {
    */
   fullscreen() {
     this.#svgVideo.requestFullscreen();
+  }
+
+  /**
+   * 背景色の指定
+   * @param {number} colorId 色ID
+   */
+  setBackdropColorId(colorId) {
+    this.#rectBackdrop.setAttribute("fill", this.constructor.colors[colorId]);
   }
 
   /**

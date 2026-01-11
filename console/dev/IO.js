@@ -56,4 +56,8 @@ export class IO {
   static getVideoElement() {
     return document.getElementById("svgVideo");
   }
+
+  static getBackdropElement() {
+    return document.getElementById("rectBackdrop");
+  }
 }

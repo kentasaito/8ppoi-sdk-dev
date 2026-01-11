@@ -10,7 +10,7 @@ export class Console {
     const input = new Input(IO.numPads(), IO.padButtons());
     IO.assignButtonEvents(input.pads);
     const audio = new Audio(IO.createAudioContext());
-    const video = new Video(IO.getVideoElement());
+    const video = new Video(IO.getVideoElement(), IO.getBackdropElement());
 
     const cartridge = new Cartridge({
       input,
