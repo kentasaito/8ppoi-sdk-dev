@@ -1,6 +1,6 @@
 import { Hono } from "@hono/hono";
 import { serveStatic } from "@hono/hono/deno";
-import { render } from "./runtime/render.js";
+import { render } from "./ssr/render.js";
 
 function getVender(venderId) {
   return Object.assign(
@@ -40,8 +40,8 @@ app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
   const cartridgeId = c.req.param("cartridgeId");
   const vender = getVender(venderId);
   const cartridge = getCartridge(venderId, cartridgeId);
-  return c.html(render("./runtime/layouts/default.html", {
-    template: "./runtime/templates/cartridge.html",
+  return c.html(render("./ssr/layouts/default.html", {
+    template: "./ssr/templates/cartridge.html",
     _: {
       venderId,
       cartridgeId,
@@ -55,8 +55,8 @@ app.get("/venders/:venderId", (c) => {
   const venderId = c.req.param("venderId");
   const vender = getVender(venderId);
   const cartridges = getCartridges(venderId);
-  return c.html(render("./runtime/layouts/default.html", {
-    template: "./runtime/templates/vender.html",
+  return c.html(render("./ssr/layouts/default.html", {
+    template: "./ssr/templates/vender.html",
     _: {
       venderId,
       vender,
@@ -66,8 +66,8 @@ app.get("/venders/:venderId", (c) => {
 });
 
 app.get("/", (c) => {
-  return c.html(render("./runtime/layouts/default.html", {
-    template: "./runtime/templates/index.html",
+  return c.html(render("./ssr/layouts/default.html", {
+    template: "./ssr/templates/index.html",
   }));
 });
 
@@ -75,6 +75,6 @@ app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX"));
 app.get("/favicon.ico", (c) => c.body(""));
 app.get("/console/*", serveStatic({ root: "./" }));
 app.get("/venders/*", serveStatic({ root: "./" }));
-app.get("/*", serveStatic({ root: "./runtime/static" }));
+app.get("/*", serveStatic({ root: "./ssr/static" }));
 
 Deno.serve(app.fetch);
