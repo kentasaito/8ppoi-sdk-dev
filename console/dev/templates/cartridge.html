@@ -1,0 +1,52 @@
+<script>
+  const font = new FontFace("WebFont", "url(/console/${_.cartridge.consoleVersion}/WebFont)");
+  font.load().then((f) => {
+    document.fonts.add(f);
+  });
+</script>
+<div
+  style="position: relative"
+>
+  <svg
+    id="svgVideo"
+    width="320rem"
+    height="240rem"
+    style="display: block; overflow: hidden"
+    clip-path="inset(0px 0px)"
+    fontFamily="WebFont"
+  >
+    <rect
+      id="rectBackdrop"
+      width="320rem"
+      height="240rem"
+    />
+  </svg>
+
+  <img
+    id="imgArtwork"
+    style="width: 320rem; height: 240rem; display: block; position: absolute; top: 0px"
+    src="/venders/${_.venderId}/cartridges/${_.cartridgeId}/${_.cartridge.artwork}"
+  >
+
+  <svg
+    id="svgReset"
+    width="320rem"
+    height="240rem"
+    style="display: block; position: absolute; top: 0px; background-color: hsla(0, 0%, 0%, 50%)"
+    viewBox="-4 -4 8 8"
+  >
+    <path fill="hsla(0, 0%, 100%, 50%)" d="M-1,-1 L1,0 -1,1 Z"></path>
+  </svg>
+</div>
+<div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem">
+  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/pad.html", null, 1)}
+  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/audio.html", null, 1)}
+  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/video.html", null, 1)}
+  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/core.html", null, 1)}
+</div>
+<script type="module">
+  import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
+  import { Cartridge } from "/venders/${_.venderId}/cartridges/${_.cartridgeId}/Cartridge.js";
+
+  const console = new Console(Cartridge);
+</script>
