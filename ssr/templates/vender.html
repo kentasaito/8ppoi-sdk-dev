@@ -1,7 +1,7 @@
-${render("./templates/vender/breadcrumb.html", _)}
+${render("./ssr/templates/vender/breadcrumb.html", _)}
 <img style="width: 160rem; height: 160rem; vertical-align:top; float: left; margin-right: 8rem;" src="/venders/${_.venderId}/${_.vender.avatar}">
 <p>
 ${_.vender.description.replaceAll("\n", "<br>\n")}
 </p>
 <span class="success">カートリッジ</span><br>
-${renderMap("./templates/vender/cartridge.html", _.cartridges, 0, "<hr>\n")}
+${renderMap("./ssr/templates/vender/cartridge.html", _.cartridges, 0, "<hr>\n")}
