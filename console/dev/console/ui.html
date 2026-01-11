@@ -21,6 +21,12 @@
     clip-path="inset(0px 0px)"
     fontFamily="WebFont"
   >
+    <svg
+      id="rectBackdrop"
+      width="320"
+      height="240"
+    >
+    </svg>
   </svg>
 
   <img id="imgArtwork">
@@ -50,6 +56,22 @@
         max="1"
         step="0.1"
         value="0.2"
+      >
+    </div>
+  </div>
+
+  <div
+    style="display: flex; flex-direction: row; justify-content: space-between"
+  >
+    <div>
+      <span>彩度</span>
+      <input
+        id="inputSaturation"
+        type="range"
+        min="0"
+        max="1"
+        step="0.1"
+        value="1"
       >
     </div>
 
