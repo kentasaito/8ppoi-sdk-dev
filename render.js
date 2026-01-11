@@ -1,5 +1,5 @@
-function renderMap(path, _s, indent = 0) {
-  return _s.map((_) => render(path, _, indent)).join("\n" + "  ".repeat(indent)).trim();
+function renderMap(path, _s, indent = 0, delimiter = "\n") {
+  return _s.map((_) => render(path, _, indent)).join("\n" + delimiter + "  ".repeat(indent)).trim();
 }
 
 export function render(path, _, indent = 0) {

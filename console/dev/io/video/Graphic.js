@@ -17,6 +17,21 @@ export class Graphic {
    */
   _y;
 
+  /**
+   * 色
+   *
+   * 0: 透明
+   * 1: 赤
+   * 2: 黄色
+   * 3: 緑
+   * 4: 水色
+   * 5: 青
+   * 6: 紫
+   * 7: 白
+   * @type {string[]}
+   */
+  colors;
+
   get x() {
     return this._x;
   }
@@ -44,6 +59,17 @@ export class Graphic {
   ns = "http://www.w3.org/2000/svg";
 
   constructor(parent, x, y) {
+    const saturation = "50%";
+    this.colors = [
+      `hsla(0, 0%, 0%, 0%)`,
+      `hsla(0, ${saturation}, 50%, 100%)`,
+      `hsla(60, ${saturation}, 50%, 100%)`,
+      `hsla(120, ${saturation}, 50%, 100%)`,
+      `hsla(180, ${saturation}, 50%, 100%)`,
+      `hsla(240, ${saturation}, 50%, 100%)`,
+      `hsla(300, ${saturation}, 50%, 100%)`,
+      `hsla(0, 0%, 50%, 100%)`,
+    ];
     this.g = document.createElementNS(
       this.ns,
       "g",

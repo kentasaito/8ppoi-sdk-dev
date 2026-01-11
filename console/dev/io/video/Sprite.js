@@ -27,6 +27,7 @@ export class Sprite extends Graphic {
           element.setAttribute("y", y);
           element.setAttribute("width", 1);
           element.setAttribute("height", 1);
+          element.setAttribute("fill", this.colors[i]);
           this.g.append(element);
         }
       });

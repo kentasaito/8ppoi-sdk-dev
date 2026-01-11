@@ -46,3 +46,12 @@ select:hover {
 option {
   background-color: hsl(0, 0%, 100%);
 }
+
+p {
+  margin-bottom: 12rem;
+}
+
+hr {
+  border: 0.5rem solid hsl(0, 0%, 50%);
+  margin: 11.5rem 8rem;
+}

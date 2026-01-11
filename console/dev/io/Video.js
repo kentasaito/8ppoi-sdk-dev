@@ -25,7 +25,7 @@ export class Video {
 
   constructor(svgVideo) {
     this.#svgVideo = svgVideo;
-    this.#svgVideo.style.backgroundColor = "hsl(0, 0%, 90%)";
+    this.#svgVideo.style.backgroundColor = "hsl(0, 0%, 0%)";
     this.#svgVideo.style.overflow = "hidden";
 
     const rect = this.#svgVideo.getBoundingClientRect();

@@ -60,6 +60,7 @@ app.get("/venders/:venderId", (c) => {
     _: {
       venderId,
       vender,
+      cartridges,
     }
   }));
 });

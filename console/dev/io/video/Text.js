@@ -29,6 +29,7 @@ export class Text extends Graphic {
     this.element.setAttribute("dominant-baseline", "text-before-edge");
     this.element.style.fontFamily = "WebFont";
     this.element.style.fontSize = "8px";
+    this.element.setAttribute("fill", this.colors[7]);
     this.g.append(this.element);
 
     this.text = text;
