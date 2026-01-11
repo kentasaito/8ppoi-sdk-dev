@@ -4,7 +4,7 @@
     document.fonts.add(f);
   });
 </script>
-${render("./runtime/templates/cartridge/breadcrumb.html", _)}
+${render("./ssr/templates/cartridge/breadcrumb.html", _)}
 <div
   style="position: relative"
 >
@@ -39,10 +39,10 @@ ${render("./runtime/templates/cartridge/breadcrumb.html", _)}
   </svg>
 </div>
 <div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem;">
-  ${render("./runtime/templates/cartridge/pad.html", null, 1)}
-  ${render("./runtime/templates/cartridge/audio.html", null, 1)}
-  ${render("./runtime/templates/cartridge/video.html", null, 1)}
-  ${render("./runtime/templates/cartridge/core.html", null, 1)}
+  ${render("./ssr/templates/cartridge/pad.html", null, 1)}
+  ${render("./ssr/templates/cartridge/audio.html", null, 1)}
+  ${render("./ssr/templates/cartridge/video.html", null, 1)}
+  ${render("./ssr/templates/cartridge/core.html", null, 1)}
 </div>
 <script type="module">
 import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
