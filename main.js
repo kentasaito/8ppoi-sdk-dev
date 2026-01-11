@@ -14,15 +14,13 @@ function getVender(venderId) {
 }
 
 function getVenders() {
-  const arr = [...Deno.readDirSync(`./venders`)]
+  return Object.fromEntries(
+    [...Deno.readDirSync(`./venders`)]
     .filter((
       entry,
     ) => entry.isDirectory).map((entry) =>
       getVender(entry.name)
-    );
-
-  return Object.fromEntries(
-    arr.map(v => [v.venderId, v])
+    ).map(v => [v.venderId, v])
   );
 }
 
@@ -37,13 +35,28 @@ function getCartridge(venderId, cartridgeId) {
   );
 }
 
-function getCartridges(venderId) {
+function getVenderCartridges(venderId) {
   return [...Deno.readDirSync(`./venders/${venderId}/cartridges`)]
     .filter((
       entry,
     ) => entry.isDirectory).map((entry) =>
       getCartridge(venderId, entry.name)
     );
+}
+
+function getCartridges() {
+  const venders = getVenders();
+  return Object.fromEntries(
+    [...Deno.readDirSync(`./venders`)]
+    .filter((
+      entry,
+    ) => entry.isDirectory).map((entry) =>
+      getVenderCartridges(entry.name).map((cartridge) => Object.assign({
+        venderName:venders[cartridge.venderId].name,
+        avatar:venders[cartridge.venderId].avatar,
+      }, cartridge))
+    ).flat().map(c => [`${c.venderId}/${c.cartridgeId}`, c])
+  );
 }
 
 const app = new Hono();
@@ -64,10 +77,20 @@ app.get("/venders", (c) => {
   }));
 });
 
+app.get("/cartridges", (c) => {
+  const cartridges = getCartridges();
+  return c.html(render("./ssr/layouts/default.html", {
+    template: "./ssr/templates/cartridges.html",
+    _: {
+      cartridges,
+    }
+  }));
+});
+
 app.get("/venders/:venderId", (c) => {
   const venderId = c.req.param("venderId");
   const vender = getVender(venderId);
-  const cartridges = getCartridges(venderId);
+  const cartridges = getVenderCartridges(venderId);
   return c.html(render("./ssr/layouts/default.html", {
     template: "./ssr/templates/vender.html",
     _: {
@@ -94,7 +117,6 @@ app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
   }));
 });
 
-app.get("/", (c) => c.redirect("/venders/8ppoiOfficial/cartridges/InvaderX"));
 app.get("/favicon.ico", (c) => c.body(""));
 app.get("/console/*", serveStatic({ root: "./" }));
 app.get("/venders/*", serveStatic({ root: "./" }));
