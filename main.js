@@ -14,12 +14,16 @@ function getVender(venderId) {
 }
 
 function getVenders() {
-  return [...Deno.readDirSync(`./venders`)]
+  const arr = [...Deno.readDirSync(`./venders`)]
     .filter((
       entry,
     ) => entry.isDirectory).map((entry) =>
       getVender(entry.name)
     );
+
+  return Object.fromEntries(
+    arr.map(v => [v.venderId, v])
+  );
 }
 
 function getCartridge(venderId, cartridgeId) {
