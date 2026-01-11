@@ -12,3 +12,7 @@ body {
   font-size: 16rem;
   line-height: 24rem;
 }
+
+p {
+  margin-bottom: 12rem;
+}
