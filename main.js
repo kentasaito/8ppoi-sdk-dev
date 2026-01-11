@@ -24,6 +24,15 @@ function getCartridge(venderId, cartridgeId) {
   );
 }
 
+function getCartridges(venderId) {
+  return [...Deno.readDirSync(`./venders/${venderId}/cartridges`)]
+    .filter((
+      entry,
+    ) => entry.isDirectory).map((entry) =>
+      getCartridge(venderId, entry.name)
+    );
+}
+
 const app = new Hono();
 
 app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
@@ -45,6 +54,7 @@ app.get("/venders/:venderId/cartridges/:cartridgeId", (c) => {
 app.get("/venders/:venderId", (c) => {
   const venderId = c.req.param("venderId");
   const vender = getVender(venderId);
+  const cartridges = getCartridges(venderId);
   return c.html(render("./layouts/default.html", {
     template: "./templates/vender.html",
     _: {

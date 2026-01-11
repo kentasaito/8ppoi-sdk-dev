@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <meta name="viewport" content="width=320,user-scalable=no">
-<link rel="stylesheet" href="/style.css">
+
+<link rel="preload" href="/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
 <style>
   @font-face {
     font-family: "style";
@@ -32,7 +34,17 @@
       margin-left: 8rem;
     }
   }
+
+  body {
+    opacity: 0;            /* 最初は透明 */
+    transition: opacity 0.3s; /* フェードイン */
+  }
 </style>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.style.opacity = "1";
+  });
+</script>
 <div id="container">
   <div>
     <a class="danger" href="/">8ppoi</a>

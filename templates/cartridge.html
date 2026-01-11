@@ -1,5 +1,5 @@
 <script>
-  const font = new FontFace("WebFont", "url(/console/1.0/WebFont)");
+  const font = new FontFace("WebFont", "url(/console/${_.cartridge.consoleVersion}/WebFont)");
   font.load().then(f => {
     document.fonts.add(f);
   });
