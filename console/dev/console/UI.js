@@ -11,6 +11,7 @@ export class UI {
   #svgReset;
   #imgArtwork;
   #inputGain;
+  #inputSaturation;
   #buttonFullscreen;
   #buttonPauseResume;
   #buttonStep;
@@ -39,6 +40,18 @@ export class UI {
   _setGain(gain) {
     this.#audio.setGain(gain);
     this.#inputGain.value = gain;
+  }
+
+  /**
+   * 彩度の設定
+   *
+   * 彩度を設定します。
+   * @param {number} saturation 彩度
+   * @returns {void}
+   */
+  _setSaturation(saturation) {
+    this.#video._setSaturation(saturation);
+    this.#inputSaturation.value = saturation;
   }
 
   /**
@@ -100,8 +113,12 @@ export class UI {
   }
 
   #addEventListeners() {
-    this.#inputGain.addEventListener("change", () => {
+    this.#inputGain.addEventListener("input", () => {
       this._setGain(parseFloat(this.#inputGain.value));
+    });
+
+    this.#inputSaturation.addEventListener("input", () => {
+      this._setSaturation(parseFloat(this.#inputSaturation.value));
     });
 
     this.#buttonFullscreen.addEventListener("click", () => {
@@ -138,6 +155,7 @@ export class UI {
     this.#svgReset = document.getElementById("svgReset");
     this.#imgArtwork = document.getElementById("imgArtwork");
     this.#inputGain = document.getElementById("inputGain");
+    this.#inputSaturation = document.getElementById("inputSaturation");
     this.#buttonFullscreen = document.getElementById("buttonFullscreen");
     this.#buttonPauseResume = document.getElementById("buttonPauseResume");
     this.#buttonStep = document.getElementById("buttonStep");
