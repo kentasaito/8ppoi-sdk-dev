@@ -1,6 +1,6 @@
 import { Hono } from "@hono/hono";
 import { serveStatic } from "@hono/hono/deno";
-import { render } from "./ssr/render.js";
+import { render } from "./ssr/renderer.js";
 
 function getVender(venderId) {
   return Object.assign(
