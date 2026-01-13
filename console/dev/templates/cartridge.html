@@ -39,10 +39,10 @@
   </svg>
 </div>
 <div style="margin: 12rem 0; display: flex; flex-direction: column; gap: 12rem">
-  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/pad.html", null, 1)}
-  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/audio.html", null, 1)}
-  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/video.html", null, 1)}
-  ${render("./console/" + _.cartridge.consoleVersion + "/templates/cartridge/core.html", null, 1)}
+  ${render(DIRNAME + "/cartridge/pad.html", null, 1)}
+  ${render(DIRNAME + "/cartridge/audio.html", null, 1)}
+  ${render(DIRNAME + "/cartridge/video.html", null, 1)}
+  ${render(DIRNAME + "/cartridge/core.html", null, 1)}
 </div>
 <script type="module">
   import { Console } from "/console/${_.cartridge.consoleVersion}/Console.js";
